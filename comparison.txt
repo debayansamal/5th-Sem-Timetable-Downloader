@@ -1,0 +1,11 @@
+Total change points detected: 9
+
+Section CS16 - Thursday: Schedule updated
+Section CS48 - Thursday: Schedule updated
+Section CS6 - Wednesday: Schedule updated
+Section CS6 - Friday: Schedule updated
+Section CS60 - Tuesday: Schedule updated
+PE1 HPC HPC1 - Tuesday: Schedule updated
+PE2 DMDW DMDW25 - Monday: Schedule updated
+PE2 DMDW DMDW25 - Thursday: Schedule updated
+PE2 SVP SVP11 - Thursday: Schedule updated

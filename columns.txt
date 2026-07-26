@@ -1,0 +1,9 @@
+Columns:
+['Sem 5 | CS-S5 | CS1', '6 course group(s)', 'Unnamed: 2', 'Unnamed: 3', 'Unnamed: 4', 'Unnamed: 5', 'Unnamed: 6', 'Unnamed: 7']
+
+First 5 rows:
+Row 0: ['CS1', 'Monday', nan, 'DAAL\nC25-A102']
+Row 1: ['CS1', 'Tuesday', 'CN\nC25-A209', 'SE\nC25-A209']
+Row 2: ['CS1', 'Wednesday', 'CN\nC25-A115', 'DAA\nC25-A115']
+Row 3: ['CS1', 'Thursday', 'EE\nC25-A207', 'CN\nC25-A207']
+Row 4: ['CS1', 'Friday', 'DAA\nC25-A006', 'CNL\nC25-A102']

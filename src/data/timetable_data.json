@@ -723,6 +723,13 @@
           "subject": "CNL",
           "teacher": "Ms. Tulsi Aakanksha",
           "room": "C25-A112"
+        },
+        {
+          "period": "P4",
+          "time": "11:00 - 12:00",
+          "subject": "DAA",
+          "teacher": "Dr. Kumar Surjeet Chaudhury",
+          "room": "C25-A112"
         }
       ],
       "Thursday": [
@@ -776,13 +783,6 @@
           "subject": "DAAL",
           "teacher": "Dr. Kumar Surjeet Chaudhury",
           "room": "C25-A112"
-        },
-        {
-          "period": "P4",
-          "time": "11:00 - 12:00",
-          "subject": "DAA",
-          "teacher": "Dr. Kumar Surjeet Chaudhury",
-          "room": "C25-B222"
         }
       ]
     },
@@ -2044,13 +2044,6 @@
       ],
       "Thursday": [
         {
-          "period": "P1",
-          "time": "08:00 - 09:00",
-          "subject": "DAA",
-          "teacher": "Dr. Kumar Surjeet Chaudhury",
-          "room": "C25-B009"
-        },
-        {
           "period": "P2",
           "time": "09:00 - 10:00",
           "subject": "EE",
@@ -2063,6 +2056,13 @@
           "subject": "CN",
           "teacher": "Dr. Subhashree Darshana",
           "room": "C25-B009"
+        },
+        {
+          "period": "P4",
+          "time": "11:00 - 12:00",
+          "subject": "DAA",
+          "teacher": "Dr. Kumar Surjeet Chaudhury",
+          "room": "C25-A301"
         }
       ],
       "Friday": [
@@ -6254,7 +6254,7 @@
           "time": "11:00 - 12:00",
           "subject": "DAA",
           "teacher": "Mrs. Chandani Kumari",
-          "room": "C25-A301"
+          "room": "C25-B204"
         }
       ],
       "Friday": [
@@ -7764,15 +7764,15 @@
         {
           "period": "P2",
           "time": "09:00 - 10:00",
-          "subject": "DAA",
-          "teacher": "Dr. Debachudamani Prusti",
+          "subject": "CN",
+          "teacher": "Mr. Sankalp Nayak",
           "room": "C25-B109"
         },
         {
           "period": "P3",
           "time": "10:00 - 11:00",
-          "subject": "CN",
-          "teacher": "Mr. Sankalp Nayak",
+          "subject": "DAA",
+          "teacher": "Dr. Debachudamani Prusti",
           "room": "C25-B109"
         }
       ],
@@ -9335,7 +9335,7 @@
             "time": "13:00 - 14:00",
             "subject": "HPC",
             "teacher": "Mr. Jyotiprakash Mishra",
-            "room": "C25-A307"
+            "room": "C25-B119"
           }
         ],
         "Wednesday": [
@@ -11969,15 +11969,7 @@
         "Friday": []
       },
       "DMDW25": {
-        "Monday": [
-          {
-            "period": "P6",
-            "time": "13:00 - 14:00",
-            "subject": "DMDW",
-            "teacher": "",
-            "room": "C25-B108"
-          }
-        ],
+        "Monday": [],
         "Tuesday": [
           {
             "period": "P5",
@@ -11996,7 +11988,15 @@
             "room": "C25-B016"
           }
         ],
-        "Thursday": [],
+        "Thursday": [
+          {
+            "period": "P5",
+            "time": "12:00 - 13:00",
+            "subject": "DMDW",
+            "teacher": "",
+            "room": "C25-B310"
+          }
+        ],
         "Friday": []
       }
     },
@@ -12362,7 +12362,7 @@
             "time": "12:00 - 13:00",
             "subject": "SVP",
             "teacher": "Prof. (Dr.) Arghya Kundu",
-            "room": "C25-B019"
+            "room": "C25-B222"
           }
         ],
         "Friday": [
