@@ -21,35 +21,36 @@ const PERIOD_TIMES: Record<string, string> = {
 };
 
 // Unique, accessible, light-background subject colors (like a calendar)
-// Lab subjects (suffix L) use the same hue as their theory counterpart but lighter/more washed out
-const SUBJECT_COLORS: Record<string, { bg: string; border: string; text: string; label: string }> = {
+// Lab subjects use the same hue as their theory counterpart with a lighter wash
+const SUBJECT_COLORS: Record<string, { bg: string; border: string; softBorder: string; text: string; label: string }> = {
   // 6th Sem Core CSE
-  'AI':    { bg: '#e8fdf0', border: '#10b981', text: '#065f46', label: '#10b981' },
-  'AIL':   { bg: '#ecfdf5', border: '#6ee7b7', text: '#065f46', label: '#34d399' },
-  'ML':    { bg: '#e8f4fd', border: '#3b82f6', text: '#1e3a5f', label: '#3b82f6' },
-  'UHV':   { bg: '#f3e8fd', border: '#8b5cf6', text: '#4c1d95', label: '#8b5cf6' },
-  'ADL':   { bg: '#e8fdfc', border: '#06b6d4', text: '#164e63', label: '#06b6d4' },
+  'AI':    { bg: '#e8fdf0', border: '#10b981', softBorder: '#a7f3d0', text: '#064e3b', label: '#047857' },
+  'AIL':   { bg: '#f0fdf4', border: '#34d399', softBorder: '#a7f3d0', text: '#065f46', label: '#059669' },
+  'ML':    { bg: '#e8f4fd', border: '#3b82f6', softBorder: '#bfdbfe', text: '#1e3a8a', label: '#1d4ed8' },
+  'UHV':   { bg: '#f3e8ff', border: '#8b5cf6', softBorder: '#ddd6fe', text: '#4c1d95', label: '#6d28d9' },
+  'ADL':   { bg: '#e6fafd', border: '#06b6d4', softBorder: '#a5f3fc', text: '#164e63', label: '#0e7490' },
   // 6th Sem Elective 1 (PE-3)
-  'CC':    { bg: '#fdf8e8', border: '#f59e0b', text: '#5c3f00', label: '#f59e0b' },
-  'NLP':   { bg: '#fde8ea', border: '#ef4444', text: '#7f1d1d', label: '#ef4444' },
-  'SPM':   { bg: '#e8f0fd', border: '#6366f1', text: '#312e81', label: '#6366f1' },
-  'CV':    { bg: '#fde8f4', border: '#f43f5e', text: '#881337', label: '#f43f5e' },
-  'DMDW':  { bg: '#fdf3e8', border: '#fb923c', text: '#7c2d12', label: '#fb923c' },
-  'ASD':   { bg: '#fef9e8', border: '#eab308', text: '#713f12', label: '#eab308' },
-  'PCRY':  { bg: '#f0e8fd', border: '#a855f7', text: '#581c87', label: '#a855f7' },
-  'RL':    { bg: '#e8fdf4', border: '#14b8a6', text: '#134e4a', label: '#14b8a6' },
+  'CC':    { bg: '#fef7e6', border: '#f59e0b', softBorder: '#fde68a', text: '#78350f', label: '#b45309' },
+  'NLP':   { bg: '#fde8ea', border: '#ef4444', softBorder: '#fecaca', text: '#7f1d1d', label: '#b91c1c' },
+  'SPM':   { bg: '#e8edff', border: '#6366f1', softBorder: '#c7d2fe', text: '#312e81', label: '#4338ca' },
+  'CV':    { bg: '#fde8f2', border: '#f43f5e', softBorder: '#fecdd3', text: '#881337', label: '#be123c' },
+  'DMDW':  { bg: '#fdf0e6', border: '#fb923c', softBorder: '#fed7aa', text: '#7c2d12', label: '#c2410c' },
+  'ASD':   { bg: '#fef9e3', border: '#eab308', softBorder: '#fef08a', text: '#713f12', label: '#a16207' },
+  'PCRY':  { bg: '#f3e8fd', border: '#a855f7', softBorder: '#e9d5ff', text: '#581c87', label: '#7e22ce' },
+  'RL':    { bg: '#e6fbf4', border: '#14b8a6', softBorder: '#99f6e4', text: '#134e4a', label: '#0f766e' },
   // 6th Sem CSCE / CSSE / IT
-  'WMC':   { bg: '#edf8e8', border: '#22c55e', text: '#14532d', label: '#22c55e' },
-  'WCNL':  { bg: '#f0fde8', border: '#84cc16', text: '#365314', label: '#84cc16' },
-  'APL':   { bg: '#e8fafe', border: '#22d3ee', text: '#164e63', label: '#22d3ee' },
-  'CD':    { bg: '#e8fdf4', border: '#14b8a6', text: '#134e4a', label: '#14b8a6' },
-  'AAM':   { bg: '#fdf4e8', border: '#d97706', text: '#92400e', label: '#d97706' },
-  'AAML':  { bg: '#fffbeb', border: '#fcd34d', text: '#92400e', label: '#fbbf24' },
-  'DSA':   { bg: '#e8f4fd', border: '#0ea5e9', text: '#0c4a6e', label: '#0ea5e9' },
-  'DAL':   { bg: '#eff6ff', border: '#7dd3fc', text: '#0c4a6e', label: '#38bdf8' },
+  'WMC':   { bg: '#ecf9e8', border: '#22c55e', softBorder: '#bbf7d0', text: '#14532d', label: '#15803d' },
+  'WCNL':  { bg: '#f2fce8', border: '#84cc16', softBorder: '#d9f99d', text: '#365314', label: '#4d7c0f' },
+  'APL':   { bg: '#e8fafe', border: '#22d3ee', softBorder: '#a5f3fc', text: '#164e63', label: '#0e7490' },
+  'CD':    { bg: '#e8fdf4', border: '#14b8a6', softBorder: '#99f6e4', text: '#134e4a', label: '#0f766e' },
+  'AAM':   { bg: '#fdf4e8', border: '#d97706', softBorder: '#fde68a', text: '#78350f', label: '#b45309' },
+  'AAML':  { bg: '#fffbeb', border: '#fbbf24', softBorder: '#fde68a', text: '#78350f', label: '#b45309' },
+  'DSA':   { bg: '#e8f4fd', border: '#0ea5e9', softBorder: '#bae6fd', text: '#0c4a6e', label: '#0369a1' },
+  'DAL':   { bg: '#eff6ff', border: '#38bdf8', softBorder: '#bae6fd', text: '#0c4a6e', label: '#0284c7' },
 };
 
-const DEFAULT_COLOR = { bg: '#f0f4f8', border: '#94a3b8', text: '#1e293b', label: '#64748b' };
+const DEFAULT_COLOR = { bg: '#f1f5f9', border: '#64748b', softBorder: '#cbd5e1', text: '#1e293b', label: '#334155' };
+const LAB_SUBJECTS = new Set(['AAML', 'ADL', 'AIL', 'APL', 'DAL', 'WCNL']);
 
 function getSubjectColor(subject: string) {
   const keys = Object.keys(SUBJECT_COLORS).sort((a, b) => b.length - a.length);
@@ -107,43 +108,45 @@ function buildExportHTML(
     const cells = PERIODS.map(period => {
       const classes = timetable[day]?.[period] || [];
       if (classes.length === 0) return `<td style="padding:0;border:1px solid #e2e8f0;background:#f8fafc;width:0;"></td>`;
-      const cards = classes.map(cls => {
+      const cards = classes.map((cls, idx) => {
         const col = getSubjectColor(cls.subject);
         const subjUpper = cls.subject.trim().toUpperCase();
-        const isLab = (/L$/.test(subjUpper) && subjUpper !== 'RL') || /\(L\)/i.test(cls.room || '');
-        const labBadge = isLab
-          ? `<div style="position:absolute;top:4px;right:5px;background:${col.border};color:#fff;font-size:7px;font-weight:800;padding:1px 5px;border-radius:3px;letter-spacing:0.04em;line-height:1.4;">Lab</div>`
+        const isLab = LAB_SUBJECTS.has(subjUpper) || /\(L\)/i.test(cls.room || '');
+        const labTag = isLab
+          ? `<td style="text-align:right;vertical-align:middle;padding:0 0 0 6px;white-space:nowrap;"><span style="font-size:8px;font-weight:800;color:${col.label};letter-spacing:0.06em;">LAB</span></td>`
           : '';
         const teacherHtml = cls.teacher
-          ? `<div style="font-size:9px;color:#475569;margin-top:2px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100px;">${cls.teacher.split('\n')[0]}</div>`
+          ? `<div style="font-size:9px;color:#475569;margin-top:2px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:105px;">${cls.teacher.split('\n')[0]}</div>`
           : '';
         return `
           <div style="
             background:${col.bg};
-            border:1.5px solid ${col.border};
-            border-radius:8px;
-            padding:6px 8px;
-            margin-bottom:4px;
-            position:relative;
-            overflow:hidden;
+            border:1px solid ${col.softBorder};
+            border-left:4px solid ${col.border};
+            border-radius:7px;
+            padding:7px 9px;
+            margin-top:${idx > 0 ? '6px' : '0'};
           ">
-            <div style="position:absolute;left:0;top:0;bottom:0;width:4px;background:${col.border};border-radius:4px 0 0 4px;"></div>
-            ${labBadge}
-            <div style="padding-left:8px;">
-              <div style="font-weight:700;font-size:11px;color:${col.text};line-height:1.3;">${cls.subject}</div>
-              ${teacherHtml}
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px;gap:4px;">
-                <span style="font-size:9px;font-weight:700;background:${col.border};color:#fff;padding:1px 5px;border-radius:4px;white-space:nowrap;">${cls.room}</span>
-                <span style="font-size:8px;color:${col.label};font-weight:600;white-space:nowrap;">${typeLabel[cls.type]}</span>
-              </div>
-            </div>
+            <table style="width:100%;border-collapse:collapse;">
+              <tr>
+                <td style="text-align:left;vertical-align:middle;padding:0;font-weight:800;font-size:12px;color:${col.text};line-height:1.25;">${cls.subject}</td>
+                ${labTag}
+              </tr>
+            </table>
+            ${teacherHtml}
+            <table style="width:100%;border-collapse:collapse;margin-top:6px;">
+              <tr>
+                <td style="text-align:left;vertical-align:middle;padding:0;font-size:9.5px;font-weight:700;color:${col.label};white-space:nowrap;">${cls.room}</td>
+                <td style="text-align:right;vertical-align:middle;padding:0 0 0 6px;font-size:8.5px;font-weight:600;color:#64748b;white-space:nowrap;">${typeLabel[cls.type]}</td>
+              </tr>
+            </table>
           </div>`;
       }).join('');
-      return `<td style="padding:6px; border:1px solid #e2e8f0; vertical-align:top; min-width:110px;">${cards}</td>`;
+      return `<td style="padding:7px; border:1px solid #e2e8f0; background:#ffffff; vertical-align:middle; min-width:116px;">${cards}</td>`;
     }).join('');
     return `
       <tr>
-        <td style="padding:10px 12px;border:1px solid #e2e8f0;background:#f1f5f9;font-weight:700;font-size:12px;color:#1e293b;white-space:normal;text-align:center;width:90px;min-width:90px;vertical-align:middle;">${day}</td>
+        <td style="padding:12px;border:1px solid #e2e8f0;background:#f1f5f9;font-weight:700;font-size:12px;color:#1e293b;white-space:normal;text-align:center;width:90px;min-width:90px;vertical-align:middle;">${day}</td>
         ${cells}
       </tr>`;
   }).join('');
