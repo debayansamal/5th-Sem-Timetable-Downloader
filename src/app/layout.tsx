@@ -3,8 +3,8 @@ import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "5th Sem CSE Timetable Downloader",
-  description: "Filter and download your personalized 5th-semester core CSE and PE1/PE2 elective timetable instantly as PDF or high-quality Image.",
+  title: "6th Sem CSE Timetable Downloader",
+  description: "Filter and download your personalized 6th-semester core CSE and Elective 1 timetable instantly as PDF or high-quality Image.",
 };
 
 export default function RootLayout({

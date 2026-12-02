@@ -12,33 +12,41 @@ interface ExportActionsProps {
 }
 
 const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
-const PERIODS = ['P1', 'P2', 'P3', 'P4', 'P5', 'P6'];
+const PERIODS = ['P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'P7', 'P8', 'P9'];
 const PERIOD_TIMES: Record<string, string> = {
   P1: '08:00 - 09:00', P2: '09:00 - 10:00', P3: '10:00 - 11:00',
   P4: '11:00 - 12:00', P5: '12:00 - 13:00', P6: '13:00 - 14:00',
+  P7: '14:00 - 15:00', P8: '15:00 - 16:00', P9: '16:00 - 17:00',
+  P10: '17:00 - 18:00',
 };
 
 // Unique, accessible, light-background subject colors (like a calendar)
 // Lab subjects (suffix L) use the same hue as their theory counterpart but lighter/more washed out
 const SUBJECT_COLORS: Record<string, { bg: string; border: string; text: string; label: string }> = {
-  'DAA':   { bg: '#e8f4fd', border: '#3b82f6', text: '#1e3a5f', label: '#3b82f6' },
-  'DAAL':  { bg: '#eff6ff', border: '#93c5fd', text: '#1e3a5f', label: '#60a5fa' }, // lighter blue — same family as DAA
-  'SE':    { bg: '#e8fdf0', border: '#10b981', text: '#065f46', label: '#10b981' },
-  'CN':    { bg: '#fdf8e8', border: '#f59e0b', text: '#5c3f00', label: '#f59e0b' },
-  'CNL':   { bg: '#fffbeb', border: '#fcd34d', text: '#5c3f00', label: '#fbbf24' }, // lighter amber — same family as CN
-  'EE':    { bg: '#f3e8fd', border: '#8b5cf6', text: '#4c1d95', label: '#8b5cf6' },
-  'HPC':   { bg: '#e8fdfc', border: '#06b6d4', text: '#164e63', label: '#06b6d4' },
-  'DMDW':  { bg: '#fde8ea', border: '#ef4444', text: '#7f1d1d', label: '#ef4444' },
-  'AI':    { bg: '#edf8e8', border: '#22c55e', text: '#14532d', label: '#22c55e' },
-  'DOS':   { bg: '#fdf3e8', border: '#fb923c', text: '#7c2d12', label: '#fb923c' },
-  'IPA':   { bg: '#fef9e8', border: '#eab308', text: '#713f12', label: '#eab308' },
-  'BD':    { bg: '#f0e8fd', border: '#a855f7', text: '#581c87', label: '#a855f7' },
-  'BDS':   { bg: '#e8f0fd', border: '#6366f1', text: '#312e81', label: '#6366f1' },
+  // 6th Sem Core CSE
+  'AI':    { bg: '#e8fdf0', border: '#10b981', text: '#065f46', label: '#10b981' },
+  'AIL':   { bg: '#ecfdf5', border: '#6ee7b7', text: '#065f46', label: '#34d399' },
+  'ML':    { bg: '#e8f4fd', border: '#3b82f6', text: '#1e3a5f', label: '#3b82f6' },
+  'UHV':   { bg: '#f3e8fd', border: '#8b5cf6', text: '#4c1d95', label: '#8b5cf6' },
+  'ADL':   { bg: '#e8fdfc', border: '#06b6d4', text: '#164e63', label: '#06b6d4' },
+  // 6th Sem Elective 1 (PE-3)
+  'CC':    { bg: '#fdf8e8', border: '#f59e0b', text: '#5c3f00', label: '#f59e0b' },
+  'NLP':   { bg: '#fde8ea', border: '#ef4444', text: '#7f1d1d', label: '#ef4444' },
+  'SPM':   { bg: '#e8f0fd', border: '#6366f1', text: '#312e81', label: '#6366f1' },
+  'CV':    { bg: '#fde8f4', border: '#f43f5e', text: '#881337', label: '#f43f5e' },
+  'DMDW':  { bg: '#fdf3e8', border: '#fb923c', text: '#7c2d12', label: '#fb923c' },
+  'ASD':   { bg: '#fef9e8', border: '#eab308', text: '#713f12', label: '#eab308' },
+  'PCRY':  { bg: '#f0e8fd', border: '#a855f7', text: '#581c87', label: '#a855f7' },
+  'RL':    { bg: '#e8fdf4', border: '#14b8a6', text: '#134e4a', label: '#14b8a6' },
+  // 6th Sem CSCE / CSSE / IT
+  'WMC':   { bg: '#edf8e8', border: '#22c55e', text: '#14532d', label: '#22c55e' },
+  'WCNL':  { bg: '#f0fde8', border: '#84cc16', text: '#365314', label: '#84cc16' },
+  'APL':   { bg: '#e8fafe', border: '#22d3ee', text: '#164e63', label: '#22d3ee' },
   'CD':    { bg: '#e8fdf4', border: '#14b8a6', text: '#134e4a', label: '#14b8a6' },
-  'CI':    { bg: '#fde8f4', border: '#f43f5e', text: '#881337', label: '#f43f5e' },
-  'SVP':   { bg: '#fdf4e8', border: '#d97706', text: '#92400e', label: '#d97706' },
-  'PSIOT': { bg: '#e8fafe', border: '#22d3ee', text: '#164e63', label: '#22d3ee' },
-  'IT':    { bg: '#f0fde8', border: '#84cc16', text: '#365314', label: '#84cc16' },
+  'AAM':   { bg: '#fdf4e8', border: '#d97706', text: '#92400e', label: '#d97706' },
+  'AAML':  { bg: '#fffbeb', border: '#fcd34d', text: '#92400e', label: '#fbbf24' },
+  'DSA':   { bg: '#e8f4fd', border: '#0ea5e9', text: '#0c4a6e', label: '#0ea5e9' },
+  'DAL':   { bg: '#eff6ff', border: '#7dd3fc', text: '#0c4a6e', label: '#38bdf8' },
 };
 
 const DEFAULT_COLOR = { bg: '#f0f4f8', border: '#94a3b8', text: '#1e293b', label: '#64748b' };
@@ -93,7 +101,7 @@ function buildExportHTML(
   timetable: Record<string, Record<string, ClassSlot[]>>,
   selectedCore: string, selectedPe1: string, selectedPe2: string
 ): string {
-  const typeLabel: Record<string, string> = { core: 'Core', pe1: 'PE-1', pe2: 'PE-2' };
+  const typeLabel: Record<string, string> = { core: 'Core', pe1: 'Elective 1', pe2: 'Elective 2' };
 
   const rows = DAYS.map(day => {
     const cells = PERIODS.map(period => {
@@ -101,9 +109,13 @@ function buildExportHTML(
       if (classes.length === 0) return `<td style="padding:0;border:1px solid #e2e8f0;background:#f8fafc;width:0;"></td>`;
       const cards = classes.map(cls => {
         const col = getSubjectColor(cls.subject);
-        const isLab = /L$/.test(cls.subject.trim().toUpperCase());
+        const subjUpper = cls.subject.trim().toUpperCase();
+        const isLab = (/L$/.test(subjUpper) && subjUpper !== 'RL') || /\(L\)/i.test(cls.room || '');
         const labBadge = isLab
           ? `<div style="position:absolute;top:4px;right:5px;background:${col.border};color:#fff;font-size:7px;font-weight:800;padding:1px 5px;border-radius:3px;letter-spacing:0.04em;line-height:1.4;">Lab</div>`
+          : '';
+        const teacherHtml = cls.teacher
+          ? `<div style="font-size:9px;color:#475569;margin-top:2px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100px;">${cls.teacher.split('\n')[0]}</div>`
           : '';
         return `
           <div style="
@@ -119,19 +131,19 @@ function buildExportHTML(
             ${labBadge}
             <div style="padding-left:8px;">
               <div style="font-weight:700;font-size:11px;color:${col.text};line-height:1.3;">${cls.subject}</div>
-              <div style="font-size:9px;color:#475569;margin-top:2px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100px;">${cls.teacher.split('\n')[0]}</div>
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px;">
-                <span style="font-size:9px;font-weight:700;background:${col.border};color:#fff;padding:1px 5px;border-radius:4px;">${cls.room}</span>
-                <span style="font-size:8px;color:${col.label};font-weight:600;">${typeLabel[cls.type]}</span>
+              ${teacherHtml}
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px;gap:4px;">
+                <span style="font-size:9px;font-weight:700;background:${col.border};color:#fff;padding:1px 5px;border-radius:4px;white-space:nowrap;">${cls.room}</span>
+                <span style="font-size:8px;color:${col.label};font-weight:600;white-space:nowrap;">${typeLabel[cls.type]}</span>
               </div>
             </div>
           </div>`;
       }).join('');
-      return `<td style="padding:6px; border:1px solid #e2e8f0; vertical-align:top; min-width:120px;">${cards}</td>`;
+      return `<td style="padding:6px; border:1px solid #e2e8f0; vertical-align:top; min-width:110px;">${cards}</td>`;
     }).join('');
     return `
       <tr>
-        <td style="padding:10px 14px;border:1px solid #e2e8f0;background:#f1f5f9;font-weight:700;font-size:12px;color:#1e293b;white-space:normal;text-align:center;width:100px;min-width:100px;vertical-align:middle;">${day}</td>
+        <td style="padding:10px 12px;border:1px solid #e2e8f0;background:#f1f5f9;font-weight:700;font-size:12px;color:#1e293b;white-space:normal;text-align:center;width:90px;min-width:90px;vertical-align:middle;">${day}</td>
         ${cells}
       </tr>`;
   }).join('');
@@ -143,13 +155,13 @@ function buildExportHTML(
 
 
   return `
-    <div style="font-family:'Segoe UI',Arial,sans-serif;background:#ffffff;padding:20px;width:960px;">
+    <div style="font-family:'Segoe UI',Arial,sans-serif;background:#ffffff;padding:20px;width:1160px;">
       <div style="margin-bottom:14px;">
-        <h1 style="font-size:16px;font-weight:800;color:#051F20;margin:0 0 4px 0;letter-spacing:-0.03em;">5TH SEM TIMETABLE</h1>
+        <h1 style="font-size:16px;font-weight:800;color:#051F20;margin:0 0 4px 0;letter-spacing:-0.03em;">6TH SEM TIMETABLE</h1>
         <p style="font-size:10px;color:#235E47;margin:0;">
           Core: <strong>${selectedCore}</strong> &nbsp;•&nbsp;
-          PE-1: <strong>${selectedPe1 || 'None'}</strong> &nbsp;•&nbsp;
-          PE-2: <strong>${selectedPe2 || 'None'}</strong>
+          Elective 1: <strong>${selectedPe1 || 'None'}</strong> &nbsp;•&nbsp;
+          Elective 2: <strong>${selectedPe2 || 'Yet to come'}</strong>
         </p>
       </div>
       <div style="overflow:visible;">
@@ -191,12 +203,13 @@ export default function ExportActions({ targetId, fileName, selectedCore, select
     document.body.appendChild(container);
 
     const innerEl = container.firstElementChild as HTMLElement;
+    const captureWidth = Math.max(1160, innerEl.scrollWidth);
     const canvas = await html2canvas(innerEl, {
       backgroundColor: '#ffffff',
       scale: 3,
       useCORS: true,
       logging: false,
-      width: 960,
+      width: captureWidth,
       height: innerEl.scrollHeight,
     });
 
@@ -230,7 +243,7 @@ export default function ExportActions({ targetId, fileName, selectedCore, select
       const imgData = canvas.toDataURL('image/png');
       const aspect = canvas.width / canvas.height;
 
-      const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+      const pdf = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
       const pW = pdf.internal.pageSize.getWidth();
       const pH = pdf.internal.pageSize.getHeight();
 

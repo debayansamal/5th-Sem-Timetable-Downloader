@@ -20,7 +20,7 @@ interface TimetableGridProps {
 }
 
 const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
-const PERIODS = ['P1', 'P2', 'P3', 'P4', 'P5', 'P6'];
+const PERIODS = ['P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'P7', 'P8', 'P9'];
 const PERIOD_TIMES: Record<string, string> = {
   P1: '08:00 - 09:00',
   P2: '09:00 - 10:00',
@@ -28,6 +28,10 @@ const PERIOD_TIMES: Record<string, string> = {
   P4: '11:00 - 12:00',
   P5: '12:00 - 13:00',
   P6: '13:00 - 14:00',
+  P7: '14:00 - 15:00',
+  P8: '15:00 - 16:00',
+  P9: '16:00 - 17:00',
+  P10: '17:00 - 18:00',
 };
 
 export default function TimetableGrid({
@@ -167,7 +171,7 @@ export default function TimetableGrid({
             {overlapsList.map((overlap, idx) => (
               <li key={idx}>
                 <strong>{overlap.day} @ {PERIOD_TIMES[overlap.period]} ({overlap.period})</strong>:{' '}
-                {overlap.classes.map(c => `${c.subject} (${c.type.toUpperCase()})`).join(' vs ')}
+                {overlap.classes.map(c => `${c.subject} (${c.type === 'core' ? 'Core' : c.type === 'pe1' ? 'Elective 1' : 'Elective 2'})`).join(' vs ')}
               </li>
             ))}
           </ul>
@@ -217,10 +221,12 @@ export default function TimetableGrid({
                                 <div
                                   key={idx}
                                   className={`class-card ${hasOverlap ? 'overlap-class' : `${cls.type}-class`}`}
-                                  title={`${cls.subject}\n${cls.teacher}\nRoom: ${cls.room}\nType: ${cls.type.toUpperCase()}`}
+                                  title={`${cls.subject}${cls.teacher ? `\n${cls.teacher}` : ''}\nRoom: ${cls.room}\nType: ${cls.type === 'core' ? 'Core' : cls.type === 'pe1' ? 'Elective 1' : 'Elective 2'}`}
                                 >
                                   <div className="class-subject">{cls.subject}</div>
-                                  <div className="class-teacher" title={cls.teacher}>{cls.teacher.split('\n')[0]}</div>
+                                  {cls.teacher && (
+                                    <div className="class-teacher" title={cls.teacher}>{cls.teacher.split('\n')[0]}</div>
+                                  )}
                                   <div className="class-room">{cls.room}</div>
                                 </div>
                               ))}
@@ -326,11 +332,11 @@ export default function TimetableGrid({
                           )}
                         </div>
                         <h4 className="daily-subject">{cls.subject}</h4>
-                        <p className="daily-teacher">{cls.teacher}</p>
+                        {cls.teacher && <p className="daily-teacher">{cls.teacher}</p>}
                         <div className="daily-footer">
                           <span className="daily-room">Room: {cls.room}</span>
                           <span className="daily-type">
-                            {cls.type === 'core' ? 'Core' : cls.type === 'pe1' ? 'PE 1' : 'PE 2'}
+                            {cls.type === 'core' ? 'Core' : cls.type === 'pe1' ? 'Elective 1' : 'Elective 2'}
                           </span>
                         </div>
                       </div>

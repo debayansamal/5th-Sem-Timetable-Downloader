@@ -330,7 +330,7 @@ body.light-theme .custom-select optgroup {
   width: 100%;
   border-collapse: collapse;
   text-align: left;
-  min-width: 900px;
+  min-width: 1080px;
 }
 
 .timetable-table th {
@@ -799,6 +799,30 @@ body.light-theme .custom-select optgroup {
 .custom-dropdown-trigger:focus-visible {
   border-color: var(--primary);
   box-shadow: 0 0 0 3px var(--primary-glow);
+}
+
+.custom-dropdown-disabled {
+  cursor: not-allowed;
+  opacity: 0.78;
+  border-style: dashed;
+}
+
+.coming-soon-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #fbbf24;
+  background: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+body.light-theme .coming-soon-badge {
+  color: #b45309;
+  background: rgba(245, 158, 11, 0.16);
+  border-color: rgba(217, 119, 6, 0.35);
 }
 
 .custom-dropdown-menu {

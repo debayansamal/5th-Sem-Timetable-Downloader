@@ -1,12 +1,12 @@
-# 📅 5th Sem Timetable Downloader
+# 📅 6th Sem Timetable Downloader
 
-A premium, highly interactive web application built with **Next.js**, **React**, and **TypeScript** designed for 5th Semester CSE students at KIIT University. It solves the hassle of reading complex master timetables by allowing students to generate and download a personalized, color-coded weekly schedule based on their specific core section and electives.
+A premium, highly interactive web application built with **Next.js**, **React**, and **TypeScript** designed for 6th Semester CSE students at KIIT University. It solves the hassle of reading complex master timetables by allowing students to generate and download a personalized, color-coded weekly schedule based on their specific core section and electives.
 
 ---
 
 ## ✨ Features
 
-- **Personalized Schedule Builder**: Select your **CSE Core Section**, **Professional Elective 1 (PE-1)**, and **Professional Elective 2 (PE-2)** to instantly filter and merge your classes.
+- **Personalized Schedule Builder**: Select your **CSE Core Section** and **Elective 1** (with **Elective 2** placeholder marked "Yet to come") to instantly filter and merge your classes.
 - **Auto-Updating Daily Feed**: Automatically detects the current day and highlights your immediate classes for the day. Includes tabs to switch weekdays quickly.
 - **Weekly Table View**: Toggle to see a full 5-day grid displaying your core and elective slots in one place.
 - **High-Resolution Exports**: 

@@ -8,8 +8,10 @@ interface CustomDropdownProps {
   value: string;
   onChange: (val: string) => void;
   options?: string[]; // For simple flat lists (like Core sections)
-  groupedOptions?: Record<string, string[]>; // For grouped electives (like PE-1 and PE-2)
+  groupedOptions?: Record<string, string[]>; // For grouped electives (like Elective 1)
   formatLabel: (val: string) => string;
+  disabled?: boolean;
+  badgeText?: string;
 }
 
 export default function CustomDropdown({
@@ -20,6 +22,8 @@ export default function CustomDropdown({
   options,
   groupedOptions,
   formatLabel,
+  disabled = false,
+  badgeText,
 }: CustomDropdownProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [expandedGroups, setExpandedGroups] = useState<Record<string, boolean>>({});
@@ -49,6 +53,7 @@ export default function CustomDropdown({
   }, [value, groupedOptions]);
 
   const toggleDropdown = () => {
+    if (disabled) return;
     setIsOpen(prev => !prev);
   };
 
@@ -73,9 +78,11 @@ export default function CustomDropdown({
       
       <div 
         onClick={toggleDropdown} 
-        className="custom-dropdown-trigger"
-        tabIndex={0}
+        className={`custom-dropdown-trigger ${disabled ? 'custom-dropdown-disabled' : ''}`}
+        tabIndex={disabled ? -1 : 0}
+        aria-disabled={disabled}
         onKeyDown={(e) => {
+          if (disabled) return;
           if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
             toggleDropdown();
@@ -85,24 +92,28 @@ export default function CustomDropdown({
         <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
           {value ? formatLabel(value) : placeholder}
         </span>
-        <svg 
-          width="12" 
-          height="12" 
-          viewBox="0 0 24 24" 
-          fill="none" 
-          stroke="currentColor" 
-          strokeWidth="3" 
-          style={{ 
-            transform: isOpen ? 'rotate(180deg)' : 'none', 
-            transition: 'transform 0.2s',
-            color: 'var(--accent-cyan)'
-          }}
-        >
-          <polyline points="6 9 12 15 18 9" />
-        </svg>
+        {badgeText ? (
+          <span className="coming-soon-badge">{badgeText}</span>
+        ) : (
+          <svg 
+            width="12" 
+            height="12" 
+            viewBox="0 0 24 24" 
+            fill="none" 
+            stroke="currentColor" 
+            strokeWidth="3" 
+            style={{ 
+              transform: isOpen ? 'rotate(180deg)' : 'none', 
+              transition: 'transform 0.2s',
+              color: 'var(--accent-cyan)'
+            }}
+          >
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        )}
       </div>
 
-      {isOpen && (
+      {isOpen && !disabled && (
         <div className="custom-dropdown-menu">
           {/* Simple flat list mapping (e.g. Core sections) */}
           {options && options.map(opt => (

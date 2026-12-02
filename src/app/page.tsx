@@ -47,15 +47,27 @@ export default function Home() {
   useEffect(() => {
     setIsMounted(true);
     
-    const savedCore = localStorage.getItem('tt_selected_core') || '';
-    const savedPe1 = localStorage.getItem('tt_selected_pe1') || '';
-    const savedPe2 = localStorage.getItem('tt_selected_pe2') || '';
+    const savedCore = localStorage.getItem('tt6_selected_core') || '';
+    const savedPe1 = localStorage.getItem('tt6_selected_pe1') || '';
+    const savedPe2 = localStorage.getItem('tt6_selected_pe2') || '';
     const savedView = localStorage.getItem('tt_view_mode');
     const savedTheme = localStorage.getItem('tt_theme');
     
-    if (savedCore) setSelectedCore(savedCore);
-    if (savedPe1) setSelectedPe1(savedPe1);
-    if (savedPe2) setSelectedPe2(savedPe2);
+    if (savedCore && Object.prototype.hasOwnProperty.call(timetableData.core, savedCore)) {
+      setSelectedCore(savedCore);
+    }
+    if (savedPe1) {
+      const validPe1 = Object.values(timetableData.pe1).some(cat =>
+        Object.prototype.hasOwnProperty.call(cat, savedPe1)
+      );
+      if (validPe1) setSelectedPe1(savedPe1);
+    }
+    if (savedPe2) {
+      const validPe2 = Object.values(timetableData.pe2).some(cat =>
+        Object.prototype.hasOwnProperty.call(cat, savedPe2)
+      );
+      if (validPe2) setSelectedPe2(savedPe2);
+    }
     if (savedView === 'weekly' || savedView === 'daily') setViewMode(savedView);
     if (savedTheme === 'light' || savedTheme === 'dark') setTheme(savedTheme);
   }, []);
@@ -73,17 +85,17 @@ export default function Home() {
   // Sync state changes with localStorage
   const handleCoreChange = (val: string) => {
     setSelectedCore(val);
-    localStorage.setItem('tt_selected_core', val);
+    localStorage.setItem('tt6_selected_core', val);
   };
 
   const handlePe1Change = (val: string) => {
     setSelectedPe1(val);
-    localStorage.setItem('tt_selected_pe1', val);
+    localStorage.setItem('tt6_selected_pe1', val);
   };
 
   const handlePe2Change = (val: string) => {
     setSelectedPe2(val);
-    localStorage.setItem('tt_selected_pe2', val);
+    localStorage.setItem('tt6_selected_pe2', val);
   };
 
   const toggleViewMode = (mode: 'weekly' | 'daily') => {
@@ -116,12 +128,14 @@ export default function Home() {
     return parts.join('_');
   }, [selectedCore, selectedPe1, selectedPe2]);
 
+  const hasPe2Options = Object.keys(pe2Options).length > 0;
+
   if (!isMounted) {
     return (
       <div className="app-container">
         <header className="glass-card app-header">
           <div className="logo-section">
-            <h1>5th Sem Timetable</h1>
+            <h1>6th Sem Timetable</h1>
             <p>Loading your preferences...</p>
           </div>
         </header>
@@ -153,10 +167,10 @@ export default function Home() {
               flexShrink: 0,
             }} />
             <span style={{ fontSize: '0.72rem', fontWeight: 700, color: '#86efac', letterSpacing: '0.05em' }}>
-              Updated (w.e.f. 27.07.26)
+              Updated for 6th Sem
             </span>
           </div>
-          <h1>5th Sem Timetable</h1>
+          <h1>6th Sem Timetable</h1>
           <p>Instantly search, view, and download your weekly timetable</p>
         </div>
         
@@ -194,29 +208,31 @@ export default function Home() {
             formatLabel={formatLabel}
           />
 
-          {/* PE1 elective selector */}
+          {/* Elective 1 selector */}
           <CustomDropdown
-            label="Professional Elective 1 (PE-1)"
-            placeholder="-- Choose PE-1 Section --"
+            label="Elective 1"
+            placeholder="-- Choose Elective 1 --"
             value={selectedPe1}
             onChange={handlePe1Change}
             groupedOptions={pe1Options}
             formatLabel={formatLabel}
           />
 
-          {/* PE2 elective selector */}
+          {/* Elective 2 selector (Yet to come if not populated yet) */}
           <CustomDropdown
-            label="Professional Elective 2 (PE-2)"
-            placeholder="-- Choose PE-2 Section --"
-            value={selectedPe2}
+            label="Elective 2"
+            placeholder={hasPe2Options ? '-- Choose Elective 2 --' : 'Yet to come'}
+            value={hasPe2Options ? selectedPe2 : ''}
             onChange={handlePe2Change}
-            groupedOptions={pe2Options}
+            groupedOptions={hasPe2Options ? pe2Options : undefined}
             formatLabel={formatLabel}
+            disabled={!hasPe2Options}
+            badgeText={!hasPe2Options ? 'Coming later' : undefined}
           />
         </div>
 
-        {/* Download section: ONLY displayed if all 3 data are selected! */}
-        {selectedCore && selectedPe1 && selectedPe2 && (
+        {/* Download section: displayed when Core Section and Elective 1 (plus Elective 2 once available) are selected */}
+        {selectedCore && selectedPe1 && (!hasPe2Options || selectedPe2) && (
           <div style={{ display: 'flex', justifyContent: 'center', borderTop: '1px solid rgba(255,255,255,0.06)', paddingTop: '1.25rem', animation: 'fadeIn 0.3s ease-out' }}>
             <ExportActions
               targetId="timetable-capture"
@@ -230,12 +246,19 @@ export default function Home() {
 
         {/* View mode toggle */}
         {selectedCore && (
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderTop: '1px solid rgba(255,255,255,0.06)', paddingTop: '1rem', marginTop: 0 }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderTop: '1px solid rgba(255,255,255,0.06)', paddingTop: '1rem', marginTop: 0, flexWrap: 'wrap', gap: '0.75rem' }}>
             <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>
-              {selectedCore && selectedPe1 && selectedPe2 ? (
-                <span>Showing schedule for <strong>{formatLabel(selectedCore)}</strong> + <strong>{formatLabel(selectedPe1)}</strong> + <strong>{formatLabel(selectedPe2)}</strong></span>
+              {selectedCore && selectedPe1 && (!hasPe2Options || selectedPe2) ? (
+                <span>
+                  Showing schedule for <strong>{formatLabel(selectedCore)}</strong> + <strong>{formatLabel(selectedPe1)}</strong>
+                  {selectedPe2 ? <> + <strong>{formatLabel(selectedPe2)}</strong></> : null}
+                </span>
               ) : (
-                <span>Please select your Core Section and both Electives to enable downloads</span>
+                <span>
+                  {hasPe2Options
+                    ? 'Please select your Core Section and both Electives to enable downloads'
+                    : 'Please select your Core Section and Elective 1 to enable downloads'}
+                </span>
               )}
             </div>
             
@@ -283,7 +306,7 @@ export default function Home() {
         borderTop: '1px solid var(--panel-border)',
         width: '100%'
       }}>
-        <p>© 2026 5th Semester Timetable Planner. All rights reserved.</p>
+        <p>© 2026 6th Semester Timetable Planner. All rights reserved.</p>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
           <span>Made by <strong>Debayan Samal</strong></span>
           <a 
